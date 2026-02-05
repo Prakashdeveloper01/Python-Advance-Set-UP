@@ -1,9 +1,9 @@
-
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
+
 from app.api import api_router
 from app.config import CONFIG_SETTINGS
-from contextlib import asynccontextmanager
 
 
 @asynccontextmanager

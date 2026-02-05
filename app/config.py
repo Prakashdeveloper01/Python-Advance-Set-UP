@@ -3,10 +3,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 load_dotenv()
 
+
 class Settings(BaseSettings):
     """Config Settings for the Application."""
 
-    model_config = SettingsConfigDict(env_file="./.env", env_file_encoding="utf-8", case_sensitive=True, extra="allow")
+    model_config = SettingsConfigDict(
+        env_file="./.env", env_file_encoding="utf-8", case_sensitive=True, extra="allow"
+    )
 
     # Application settings
     APP_NAME: str = "My FastAPI Application"
@@ -27,6 +30,7 @@ class Settings(BaseSettings):
     POSTGRESQL_DB_MAX_OVERFLOW: int = 20
 
     # Encryption settings
-    ENCRYPTION_KEY: str = "mysecretkey123"
+    DB_SECRET_KEY: str = ""
+
 
 CONFIG_SETTINGS = Settings()

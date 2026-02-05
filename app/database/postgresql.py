@@ -1,20 +1,20 @@
 """Async PostgreSQL helper using SQLAlchemy AsyncEngine."""
+
 from __future__ import annotations
 
 import asyncio
-from typing import AsyncGenerator, List
+from collections.abc import AsyncGenerator
 
+from sqlalchemy import inspect
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
     async_sessionmaker,
     create_async_engine,
 )
-from sqlalchemy import inspect
 
 from app.config import CONFIG_SETTINGS
 from app.models.base_class import Base
-
 
 _engine: AsyncEngine | None = None
 _session_maker: async_sessionmaker[AsyncSession] | None = None
@@ -39,9 +39,7 @@ def init_engine(echo: bool = False) -> AsyncEngine:
             echo=echo,
             pool_pre_ping=True,
         )
-        _session_maker = async_sessionmaker(
-            _engine, expire_on_commit=False
-        )
+        _session_maker = async_sessionmaker(_engine, expire_on_commit=False)
 
     return _engine
 
@@ -62,12 +60,11 @@ async def get_db() -> AsyncGenerator[AsyncSession, None]:
             raise
 
 
-async def create_tables_and_get_names() -> List[str]:
+async def create_tables_and_get_names() -> list[str]:
     """
     Create tables if not exists and return table names.
     """
     # Ensure models are imported
-    import app.models.main.users  # noqa: F401
 
     engine = init_engine()
 

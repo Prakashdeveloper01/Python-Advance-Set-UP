@@ -1,10 +1,7 @@
-
-
-from typing import Any, Dict
+from typing import Any
 
 from sqlalchemy import MetaData
 from sqlalchemy.orm import as_declarative
-
 
 """Lightweight declarative base used by the project's models.
 
@@ -26,7 +23,7 @@ POSTGRES_INDEXES_NAMING_CONVENTION = {
 }
 
 
-class_registry: Dict[str, Any] = {}
+class_registry: dict[str, Any] = {}
 
 
 @as_declarative(class_registry=class_registry)
@@ -54,4 +51,3 @@ class Base:
     def __repr__(self) -> str:  # pragma: no cover - trivial
         pk = getattr(self, "id", getattr(self, "record_id", None))
         return f"<{self.__class__.__name__} id={pk!r}>"
-

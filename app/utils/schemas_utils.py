@@ -1,6 +1,5 @@
-
-
 from typing import Generic, TypeVar
+
 from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
@@ -19,10 +18,18 @@ class CustomModel(BaseModel):
 
 DataT = TypeVar("DataT")
 
+
 class CustomResponse(CustomModel, Generic[DataT]):
     """Custom response model for the API."""
 
     status: str = Field(..., examples=["1", "-1"])
-    status_code: int = Field(...,examples=["200","201"])
+    status_code: int = Field(..., examples=["200", "201"])
     message: str = Field(..., examples=["Message", "User already exists"])
     data: DataT | None = None
+
+
+class CheckFieldModel(CustomModel):
+    """Check Field Model."""
+
+    email: str | None = Field(default=None)
+    mobile_no: str | None = Field(default=None)
